@@ -258,10 +258,10 @@ fake bug whose message contains a password.)
 | `GET /health/ready` | can it serve requests? | the vector store answers, else `503` |
 
 A container platform (Section 19) restarts a server whose `/health` fails, and stops sending it
-traffic while `/health/ready` fails. If `/health` checked OpenAI, an OpenAI outage would make it
+traffic while `/health/ready` fails. If `/health` checked OpenRouter, an OpenRouter outage would make it
 restart every server over and over, for nothing.
 
-**Fail fast.** Without `OPENAI_API_KEY`, the server refuses to start, with one clear line,
+**Fail fast.** Without `OPENROUTER_API_KEY`, the server refuses to start, with one clear line,
 instead of failing on the first question.
 
 **Request ids** ([main.py](../../app/api/main.py) middleware): every response carries

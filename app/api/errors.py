@@ -11,9 +11,9 @@ bug report leads straight to the log.
 |--------------------------------------|--------|----------------------------|
 | bad request body (schemas.py)        | 422    | invalid_request            |
 | our own checks (ApiError)            | 4xx    | e.g. unsupported_file_type |
-| OpenAI: rate limit                   | 429    | llm_rate_limited           |
-| OpenAI: wrong or missing key         | 502    | llm_auth_failed            |
-| OpenAI: down or too slow             | 503    | llm_unavailable            |
+| language model: rate limit           | 429    | llm_rate_limited           |
+| OpenRouter: wrong or missing key     | 502    | llm_auth_failed            |
+| language model: down or too slow     | 503    | llm_unavailable            |
 | anything else (a bug)                | 500    | internal_error             |
 
 The last row never shows the exception text: it could contain paths, keys or data.
@@ -47,7 +47,7 @@ def to_api_error(exc: Exception) -> ApiError:
     if isinstance(exc, openai.RateLimitError):
         return ApiError(429, "llm_rate_limited", "The language model is busy. Retry shortly.")
     if isinstance(exc, openai.AuthenticationError):
-        return ApiError(502, "llm_auth_failed", "The server's OpenAI key was rejected.")
+        return ApiError(502, "llm_auth_failed", "The server's OpenRouter key was rejected.")
     if isinstance(exc, openai.APIConnectionError | openai.InternalServerError):
         return ApiError(503, "llm_unavailable", "The language model can't be reached.")
     return ApiError(500, "internal_error", "Something went wrong on our side.")
