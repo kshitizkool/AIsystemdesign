@@ -42,12 +42,12 @@ git diff 06-api 07-chat-ui -- ui/ app/api/
 Before this section the app looked like this:
 
 ```
-Streamlit app ──imports──► app/ (graph, vector store, OpenAI)      ← logic in the UI process
+Streamlit app ──imports──► app/ (graph, vector store, OpenRouter)  ← logic in the UI process
 CLI           ──imports──► app/
 FastAPI       ──imports──► app/                                     ← logic in the API process
 ```
 
-Three programs held their own copy of the graph, the vector store connection and the OpenAI
+Three programs held their own copy of the graph, the vector store connection and the model client
 client. Now:
 
 ```
@@ -57,7 +57,7 @@ curl · scripts · a mobile app · Slack bot ──HTTP──┘
 
 | | UI imports the code | UI calls the API |
 |---|---|---|
-| Where the OpenAI key lives | in every UI process | only on the server |
+| Where the OpenRouter key lives | in every UI process | only on the server |
 | A bug fix in retrieval | redeploy the UI too | redeploy the API only |
 | Another front-end (mobile, Slack) | re-implement the logic | call the same endpoints |
 | Scaling | UI and RAG scale together | scale the API separately (Section 19) |
@@ -231,7 +231,7 @@ app.chat_input[0].set_value("How much paid leave do I get?").run()
 ```
 
 The whole path runs: UI → `ui/client.py` → HTTP → routes → services → graph. No network, no
-OpenAI. The tests cover the API being down, a missing key, streaming, citations, options reaching
+OpenRouter. The tests cover the API being down, a missing key, streaming, citations, options reaching
 the server, uploads with polling, clearing, a failure mid-answer, and the no-imports rule.
 
 ---

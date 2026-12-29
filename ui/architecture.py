@@ -210,7 +210,7 @@ def render(info: dict, options: dict) -> None:
     st.graphviz_chart(pipeline_dot(API_LAYERS, "EVERY CLICK · port 8501 → HTTP → port 8000"),
                       width="stretch")
     st.caption("The UI only collects input and shows output. Everything else (the graph, the "
-               "vector store, OpenAI, the settings) lives behind the API.")
+               "vector store, OpenRouter, the settings) lives behind the API.")
 
     st.markdown("#### The LangGraph flow (sent by the server, GET /info)")
     st.graphviz_chart(langgraph_dot(info["graph"]), width="stretch")

@@ -64,7 +64,7 @@ Why not poll for answers? The user wants to see the words arrive, and polling ev
 both slower and more requests.
 
 **Sync vs async.** FastAPI runs an `async def` route on the event loop, and a plain `def` route in
-a worker thread. Our graph makes **blocking** calls (the OpenAI SDK, the vector database), so the
+a worker thread. Our graph makes **blocking** calls (the model SDK, the vector database), so the
 routes are plain `def`. An `async def` route that blocks would freeze *every* request while one
 answer is being written. Going fully async (`graph.astream`, async clients everywhere) scales
 further. That's an exercise.
@@ -108,7 +108,7 @@ The limits (`max_length`) are about **cost and abuse**, not tidiness: every char
 ```
 routes/      HTTP only: read the request, call a service, return a response
 services.py  the work: run the graph, save and ingest files. No HTTP inside
-providers/   OpenAI, embeddings, the vector store (Sections 1-3)
+providers/   OpenRouter, embeddings, the vector store (Sections 1-3)
 ```
 
 A route never builds an LLM or opens a database. It **declares** what it needs, and FastAPI hands
@@ -180,7 +180,7 @@ same way. `ChatService.stream()` turns its *"reply so far"* into *"new character
 event stays small.
 
 **Why SSE, not WebSockets?** The answer flows one way, server → client. SSE is ordinary HTTP:
-it passes proxies, load balancers and auth headers unchanged. OpenAI's own API streams the same
+it passes proxies, load balancers and auth headers unchanged. OpenRouter streams the same
 way. WebSockets are for two-way traffic (voice, live collaboration).
 
 **The catch:** once the first event is sent, the `200 OK` status is gone. A failure halfway
@@ -236,12 +236,12 @@ Every error from every endpoint has **one shape**:
 |---|---|---|
 | request body doesn't match the schema | 422 | `invalid_request` (+ `details`: which field) |
 | our checks | 400 / 401 / 404 / 413 / 415 | `empty_file`, `invalid_api_key`, `job_not_found`, `file_too_large`, `unsupported_file_type` |
-| OpenAI rate limit | **429** | `llm_rate_limited`: the client should retry later |
-| OpenAI rejected our key | **502** | `llm_auth_failed`: *our* config is wrong, not the request |
-| OpenAI down or too slow | **503** | `llm_unavailable` |
+| OpenRouter rate limit | **429** | `llm_rate_limited`: the client should retry later |
+| OpenRouter rejected our key | **502** | `llm_auth_failed`: *our* config is wrong, not the request |
+| OpenRouter down or too slow | **503** | `llm_unavailable` |
 | anything else (a bug) | 500 | `internal_error` |
 
-The OpenAI rows matter: *"try again in a minute"* (429/503) and *"the server is misconfigured"*
+The OpenRouter rows matter: *"try again in a minute"* (429/503) and *"the server is misconfigured"*
 (502) need different reactions, and a plain 500 hides which one it is.
 
 A `500` **never** contains the exception text. It could hold file paths, keys or other users'
@@ -258,10 +258,10 @@ fake bug whose message contains a password.)
 | `GET /health/ready` | can it serve requests? | the vector store answers, else `503` |
 
 A container platform (Section 19) restarts a server whose `/health` fails, and stops sending it
-traffic while `/health/ready` fails. If `/health` checked OpenAI, an OpenAI outage would make it
+traffic while `/health/ready` fails. If `/health` checked OpenRouter, an OpenRouter outage would make it
 restart every server over and over, for nothing.
 
-**Fail fast.** Without `OPENAI_API_KEY`, the server refuses to start, with one clear line,
+**Fail fast.** Without `OPENROUTER_API_KEY`, the server refuses to start, with one clear line,
 instead of failing on the first question.
 
 **Request ids** ([main.py](../../app/api/main.py) middleware): every response carries
@@ -298,7 +298,7 @@ app/
 │   ├── schemas.py               ← every request and response body
 │   ├── services.py              ← ChatService, DocumentService, build_services()
 │   ├── deps.py                  ← hands routes their services · X-API-Key check
-│   ├── errors.py                ← one error shape; OpenAI errors → 429 / 502 / 503
+│   ├── errors.py                ← one error shape; model errors → 429 / 502 / 503
 │   └── routes/
 │       ├── chat.py              ← POST /chat, POST /chat/stream (SSE)
 │       ├── documents.py         ← POST /documents (202 + job), GET /jobs/{id}, GET /documents

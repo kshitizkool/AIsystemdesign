@@ -78,7 +78,7 @@ class RagAnswer(BaseModel):
 def answer_chain(llm: BaseChatModel, prompt) -> Runnable:
     """prompt → model → RagAnswer.
 
-    OpenAI models support structured output: the API itself guarantees JSON that fits
+    Compatible models support structured output: the API itself guarantees JSON that fits
     RagAnswer's schema. Models without it (and the fake models in the tests) get a
     lenient parser instead: JSON if the reply is JSON, otherwise the reply as plain text.
     """

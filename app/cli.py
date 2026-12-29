@@ -283,7 +283,11 @@ def cmd_serve(host: str, port: int, reload: bool) -> None:
 
     from app.api.services import MISSING_KEY
 
-    if get_settings().openai_api_key is None:
+    settings = get_settings()
+    if (
+        settings.openrouter_api_key is None
+        or not settings.openrouter_api_key.get_secret_value().strip()
+    ):
         sys.exit(f"❌ {MISSING_KEY}")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(name)s  %(message)s")
     print(f"📡 DocuMind API on http://{host}:{port}  ·  try it: http://{host}:{port}/docs")

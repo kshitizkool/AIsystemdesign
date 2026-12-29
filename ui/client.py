@@ -1,7 +1,7 @@
 """
 The UI's connection to the DocuMind API: every call the Streamlit app makes goes here.
 
-    Streamlit app  ──HTTP──►  FastAPI (app/api)  ──►  graph · vector store · OpenAI
+    Streamlit app  ──HTTP──►  FastAPI (app/api)  ──►  graph · vector store · OpenRouter
     (this folder)             uv run python -m app.cli serve
 
 Section 7 keeps the UI THIN: it imports nothing from app/ (a test checks this). It only

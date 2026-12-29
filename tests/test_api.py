@@ -89,9 +89,9 @@ def test_ready_checks_the_vector_store(api_settings):
                                           "session_store": "ok"}}
 
 
-def test_no_openai_key_stops_the_server_at_startup(api_settings):
-    no_key = api_settings.model_copy(update={"openai_api_key": None})
-    with pytest.raises(RuntimeError, match="OPENAI_API_KEY is not set"):
+def test_no_openrouter_key_stops_the_server_at_startup(api_settings):
+    no_key = api_settings.model_copy(update={"openrouter_api_key": None})
+    with pytest.raises(RuntimeError, match="OPENROUTER_API_KEY is not set"):
         build_services(no_key)
 
 
@@ -343,7 +343,7 @@ def test_info_gives_the_ui_its_menus_and_no_secrets(api_settings):
     routed = {e["target"] for e in info["graph"]["edges"] if e["conditional"]}
     assert routed == {"chat", "transform"}  # the router picks one of these
     assert info["api_key_required"] is False and ".md" in info["supported_types"]
-    assert "sk-test" not in response.text  # the OpenAI key never leaves the server
+    assert "sk-test" not in response.text  # the model key never leaves the server
 
 
 @pytest.mark.parametrize(("installed", "rerankers"), [
