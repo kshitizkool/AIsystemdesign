@@ -1,5 +1,5 @@
 """
-Drive the Streamlit UI headlessly. No OpenAI calls are made.
+Drive the Streamlit UI headlessly. No OpenRouter calls are made.
 
 Section 7: the UI talks to the API over HTTP. Each test starts the real FastAPI app
 in-process (with a fake LLM and an in-memory store) and points the UI's client at it:

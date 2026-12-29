@@ -115,7 +115,7 @@ RERANKERS = {
 
 | `RERANKER` | How | Cost | Notes |
 |---|---|---|---|
-| `llm` (default) | gpt-4o-mini rates **all** candidates 0–10 in **one** call | ~1 LLM call per question | OpenAI only, no new dependency. If the reply can't be read, the search order is kept |
+| `llm` (default) | the configured OpenRouter model rates **all** candidates 0–10 in **one** call | ~1 LLM call per question | Uses the existing model client. If the reply can't be read, the search order is kept |
 | `cross-encoder` | `cross-encoder/ms-marco-MiniLM-L-6-v2`, a small model trained for exactly this | Free per question; ~100 MB download, CPU time | `uv sync --extra rerank` (installs sentence-transformers + PyTorch) |
 | `none` | keep the first `TOP_K` candidates in RRF order | free | the baseline |
 
@@ -177,7 +177,7 @@ are hard for *one* kind of search, and prints the hit rate and MRR (as in Sectio
 ```
 technique             hit rate    MRR
 keywords (BM25)            75%   0.65      ← free, no API key
-vector                     ..     ..       ← needs OPENAI_API_KEY (embeddings)
+vector                     ..     ..       ← needs OPENROUTER_API_KEY (embeddings)
 hybrid                     ..     ..
 hybrid+multi-query         ..     ..       ← + 1 LLM call per question
 hybrid+rerank              ..     ..       ← + 1 LLM call per question

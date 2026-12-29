@@ -50,7 +50,7 @@ def require_api_key(
 ) -> None:
     """If API_KEY is set in .env, every request must send it in the X-API-Key header.
 
-    Every answer costs OpenAI tokens: an open endpoint on the internet is a bill anyone
+    Every answer costs model tokens: an open endpoint on the internet is a bill anyone
     can run up. (Real user accounts and per-user limits come in later sections.)
     """
     expected = services.settings.api_key

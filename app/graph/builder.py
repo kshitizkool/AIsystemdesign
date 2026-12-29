@@ -81,6 +81,6 @@ def graph_from_store(vector_store, llm: BaseChatModel, settings: Settings):
 
 
 def create_graph(settings: Settings):
-    """Build the graph with the real components (OpenAI + the chosen vector DB)."""
+    """Build the graph with the real components (OpenRouter + the chosen vector DB)."""
     vector_store = get_vector_store(settings, get_embeddings(settings))
     return graph_from_store(vector_store, get_llm(settings), settings)

@@ -118,8 +118,8 @@ class RagAnswer(BaseModel):
 prompt | llm.with_structured_output(RagAnswer, method="json_schema")
 ```
 
-With OpenAI, `json_schema` mode means **the API guarantees** JSON that fits the schema: no "please
-reply in JSON" and hoping. Models without structured output (and the fake models in the tests)
+With models that support structured output, `json_schema` mode means **the API guarantees** JSON
+that fits the schema: no "please reply in JSON" and hoping. Models without structured output (and the fake models in the tests)
 fall back to a lenient parser: JSON if the reply is JSON, otherwise the plain text with its `[n]`
 markers. Nothing crashes on an unexpected reply.
 
@@ -192,7 +192,7 @@ uv run python scripts/compare_prompts.py --show
 
 ```
 prompt    answered  I don't know  quotes ✓  words
-v1             ../8          ../6        ..     ..   ← needs OPENAI_API_KEY
+v1             ../8          ../6        ..     ..   ← needs OPENROUTER_API_KEY
 v2             ../8          ../6        ..     ..
 ```
 

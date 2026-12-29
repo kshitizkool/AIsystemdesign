@@ -55,7 +55,7 @@ API_LAYERS = [
     ("Middleware", "X-Request-ID · timing log\n· errors → one JSON shape", False),
     ("Routes", "/chat/stream · /documents\n+ /sessions (Section 8)", True),
     ("Services", "ChatService · SessionService\n→ ConversationMemory", True),
-    ("Graph + providers", "Sections 1-5, unchanged\nOpenAI · vector store", False),
+    ("Graph + providers", "Sections 1-5, unchanged\nOpenRouter · vector store", False),
     ("Session store", "SESSION_STORE\nsqlite · redis · postgres", True),
 ]
 
@@ -187,7 +187,7 @@ def render(info: dict, options: dict) -> None:
     st.graphviz_chart(pipeline_dot(API_LAYERS, "EVERY CLICK · port 8501 → HTTP → port 8000"),
                       width="stretch")
     st.caption("The UI only collects input and shows output. Everything else (the graph, the "
-               "vector store, OpenAI, the settings) lives behind the API.")
+               "vector store, OpenRouter, the settings) lives behind the API.")
 
     st.markdown("#### The LangGraph flow (sent by the server, GET /info)")
     st.graphviz_chart(langgraph_dot(info["graph"]), width="stretch")

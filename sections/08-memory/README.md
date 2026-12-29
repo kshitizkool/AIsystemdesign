@@ -208,7 +208,7 @@ background.add_task(service.compact, body)                                  # PO
 StreamingResponse(events(), background=BackgroundTask(service.compact, body))  # /chat/stream
 ```
 
-The user never waits for a summary. If it fails (OpenAI hiccup), it's logged and the next turn
+The user never waits for a summary. If it fails (model API hiccup), it's logged and the next turn
 tries again; nothing is lost, because the transcript is complete.
 
 ## 🛠️ 8.6 Follow-up questions: the rewrite step reads the session

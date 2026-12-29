@@ -2,7 +2,7 @@
 Services: what the API DOES, with no HTTP in sight.
 
     routes  ──receive──►  services  ──receive──►  providers
-    (HTTP: parse,          (the work: run the       (OpenAI, embeddings,
+    (HTTP: parse,              (the work: run the       (OpenRouter, embeddings,
      validate, respond)     graph, ingest files)     the vector store)
 
 A route never builds an LLM or opens a database: it is handed a service (deps.py).
@@ -67,7 +67,7 @@ from app.providers.vectorstore import (
 from app.retrieval.reranker import available_rerankers
 
 log = logging.getLogger("documind.api")
-MISSING_KEY = "OPENAI_API_KEY is not set: copy .env.example to .env and add your key."
+MISSING_KEY = "OPENROUTER_API_KEY is not set: copy .env.example to .env and add your key."
 
 
 # ---------------------------------------------------------------
@@ -343,7 +343,13 @@ def build_services(settings: Settings, llm: BaseChatModel | None = None,
                    vector_store: VectorStore | None = None,
                    memory: ConversationMemory | None = None) -> Services:
     """Create the providers (unless given: tests pass fakes), then the services."""
-    if llm is None and settings.openai_api_key is None:
+    if (
+        llm is None
+        and (
+            settings.openrouter_api_key is None
+            or not settings.openrouter_api_key.get_secret_value().strip()
+        )
+    ):
         # Fail at startup with a clear message, not at the first question with a traceback
         raise RuntimeError(MISSING_KEY)
     llm = llm or get_llm(settings)

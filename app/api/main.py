@@ -5,7 +5,7 @@ The FastAPI app: DocuMind as an HTTP service.
 
 create_app() puts the pieces together:
 
-    lifespan      build the services ONCE at startup (graph, vector store, OpenAI client)
+    lifespan      build the services ONCE at startup (graph, vector store, model client)
     middleware    give every request an id (X-Request-ID) and log how long it took
     errors        every failure → one JSON shape (errors.py)
     routes        /health (open) · /chat, /sessions, /documents, /jobs, /info (API_KEY)
